@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Macro Ecuador y LATAM | Datos Abiertos del Banco Mundial</title>
+  <meta name="description" content="Tablero educativo de indicadores macroeconómicos abiertos del Banco Mundial para Ecuador (economía dolarizada) frente a Colombia, Perú, México, Chile y Estados Unidos.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <p class="eyebrow">Datos abiertos · API del Banco Mundial (v2)</p>
+        <h1>Monitor Macro Ecuador y LATAM</h1>
+        <p class="subtitle">
+          Comparador interactivo de indicadores macroeconómicos oficiales para
+          <strong>Ecuador (economía dolarizada)</strong> frente a
+          Colombia, Perú, México, Chile y Estados Unidos.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="btn-refresh"
+          class="btn btn-primary"
+          aria-label="Actualizar datos desde la API del Banco Mundial"
+        >
+          <span aria-hidden="true">↻</span> Actualizar datos
+        </button>
+        <button
+          type="button"
+          id="btn-theme"
+          class="btn btn-secondary"
+          aria-pressed="false"
+          aria-label="Cambiar entre modo claro y modo oscuro"
+        >
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Modo oscuro</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container notice-strip" role="note" aria-label="Aviso educativo">
+      <span class="notice-badge">Aviso</span>
+      <p class="notice-text">Herramienta educativa. No es asesoría financiera.</p>
+      <p id="api-status" class="api-status" aria-live="polite">Preparando consulta a api.worldbank.org/v2…</p>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <section class="controls-panel" aria-labelledby="controles-titulo">
+      <div class="controls-header">
+        <div>
+          <h2 id="controles-titulo">Comparador interactivo</h2>
+          <p class="controls-hint">
+            Ecuador (<code>ECU</code>) permanece como economía base dolarizada. Activa o desactiva
+            mercados comparables y ajusta la ventana histórica.
+          </p>
+        </div>
+        <div class="preset-group" role="group" aria-label="Selecciones rápidas de países">
+          <button type="button" class="chip-preset" data-preset="all">Todos</button>
+          <button type="button" class="chip-preset" data-preset="andinos">Andinos (ECU, COL, PER)</button>
+          <button type="button" class="chip-preset" data-preset="dolarizacion">ECU vs. EE. UU.</button>
+          <button type="button" class="chip-preset" data-preset="ecu">Solo Ecuador</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <fieldset class="control-fieldset">
+          <legend>Países en comparación</legend>
+          <div id="country-toggles" class="country-toggles" role="group" aria-label="Selector de países">
+            <!-- Generado dinámicamente por app.js -->
+          </div>
+        </fieldset>
+
+        <fieldset class="control-fieldset window-fieldset">
+          <legend>Ventana temporal</legend>
+          <div class="window-controls">
+            <label for="window-select" class="sr-only">Seleccionar ventana de años</label>
+            <select id="window-select" class="select-input">
+              <option value="10">Últimos 10 años disponibles</option>
+              <option value="15" selected>Últimos 15 años disponibles</option>
+              <option value="20">Últimos 20 años disponibles</option>
+              <option value="all">Serie completa (desde 2000)</option>
+            </select>
+            <p class="window-note">
+              El rango exacto se calcula a partir del último año devuelto por la API para cada serie.
+            </p>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="comparator-section" aria-labelledby="comparador-titulo">
+      <div class="section-heading">
+        <div>
+          <h2 id="comparador-titulo">Resumen comparativo: Ecuador vs. región</h2>
+          <p class="section-subtitle">
+            Último dato disponible por país tal como llega de la API y diferencial respecto a Ecuador
+            calculado en el <strong>último año común</strong> entre ambos países.
+          </p>
+        </div>
+        <div class="comparator-selector">
+          <label for="comparator-indicator-select">Indicador en tabla comparativa:</label>
+          <select id="comparator-indicator-select" class="select-input">
+            <!-- Generado dinámicamente por app.js -->
+          </select>
+        </div>
+      </div>
+
+      <div id="ecuador-kpi-strip" class="kpi-grid" aria-live="polite">
+        <!-- Tarjetas de resumen para los 5 indicadores de Ecuador -->
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3 id="comparator-table-title">Comparativa frente a Ecuador</h3>
+          <p id="comparator-table-meta" class="meta-inline">Esperando respuesta de la API…</p>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="comparator-table">
+            <thead>
+              <tr>
+                <th scope="col">País</th>
+                <th scope="col">Régimen monetario</th>
+                <th scope="col" class="num">Último dato</th>
+                <th scope="col" class="num">Año API</th>
+                <th scope="col" class="num">Cambio interanual</th>
+                <th scope="col" class="num">Brecha vs. Ecuador (año común)</th>
+              </tr>
+            </thead>
+            <tbody id="comparator-table-body">
+              <tr>
+                <td colspan="6" class="empty-cell">Descargando series desde api.worldbank.org/v2…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts-section" aria-labelledby="graficos-titulo">
+      <div class="section-heading">
+        <div>
+          <h2 id="graficos-titulo">Series históricas en SVG</h2>
+          <p class="section-subtitle">
+            Gráficos vectoriales construidos a mano en el navegador. Pasa el cursor o navega con
+            teclado sobre los puntos para inspeccionar cada observación anual.
+          </p>
+        </div>
+      </div>
+
+      <div id="charts-grid" class="charts-grid">
+        <!-- 5 tarjetas de gráficos SVG generadas por app.js -->
+      </div>
+    </section>
+
+    <section class="methodology-section" aria-labelledby="metodologia-titulo">
+      <h2 id="metodologia-titulo">Metodología, fuentes y contexto ecuatoriano</h2>
+      <div class="methodology-grid">
+        <article class="info-card">
+          <h3>Por qué comparar Ecuador con LATAM y EE. UU.</h3>
+          <p>
+            Ecuador opera bajo un régimen de dolarización oficial desde el año 2000, sin emisión monetaria
+            propia ni tipo de cambio flexible. Comparar su inflación, crecimiento del PIB, desempleo,
+            profundidad del crédito privado y remesas frente a economías con moneda propia
+            (Colombia, Perú, México y Chile) y frente a Estados Unidos permite observar cómo se transmite
+            el ciclo monetario estadounidense y cómo responde la actividad real sin devaluación nominal.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Fuente abierta en vivo y trazabilidad</h3>
+          <p>
+            Todos los valores, nombres oficiales de indicadores, instituciones primarias y años de corte
+            se descargan directamente en tu navegador desde la
+            <a href="https://api.worldbank.org/v2/es/indicator" target="_blank" rel="noopener noreferrer">API abierta del Banco Mundial v2</a>
+            (sin valores escritos a mano ni bases de datos ocultas). Si la API no responde o devuelve
+            un error, cada tarjeta informa el fallo y permite reintentar sin inventar cifras.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Ecosistema estadístico oficial de Ecuador</h3>
+          <p>
+            Para análisis de alta frecuencia (mensual o trimestral) sobre Ecuador, las estadísticas
+            primarias nacionales son publicadas por el
+            <a href="https://www.bce.fin.ec/" target="_blank" rel="noopener noreferrer">Banco Central del Ecuador (BCE)</a>,
+            el <a href="https://www.ecuadorencifras.gob.ec/" target="_blank" rel="noopener noreferrer">INEC</a>,
+            la <a href="https://www.superbancos.gob.ec/" target="_blank" rel="noopener noreferrer">Superintendencia de Bancos</a>
+            y la <a href="https://www.seps.gob.ec/" target="_blank" rel="noopener noreferrer">SEPS</a>.
+            Las series anuales del Banco Mundial (WDI) armonizan estos registros junto con FMI y OIT
+            para hacer comparables a los seis países bajo una misma metodología.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer"><strong>Herramienta educativa. No es asesoría financiera.</strong></p>
+      <p class="footer-author">
+        Hecho por Bryan Román ·
+        <a href="https://linkedin.com/in/bryan-roman-ai" target="_blank" rel="noopener noreferrer">linkedin.com/in/bryan-roman-ai</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
